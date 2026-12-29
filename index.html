@@ -46,7 +46,19 @@ h1{font-size:inherit;display:contents;font-weight:900}
 .stage h2{position:absolute;inset:5vh 0 auto;text-align:center;font-size:clamp(52px,13vw,230px);line-height:1.1}
 .frame{position:absolute;inset:0;width:100%;height:100%;overflow:hidden;background:#04080f}
 .frame video{width:100%;height:100%;object-fit:cover;display:block}
-.cap{position:absolute;right:var(--g);bottom:28px;max-width:min(34em,86vw);padding:12px 18px;border-radius:8px;background:#080d18;font-weight:650;line-height:1.35;text-align:left;pointer-events:none}@media(max-aspect-ratio:4/3){.stage{height:auto;padding-top:clamp(84px,17vw,200px)}.stage h2{top:12px}.frame{position:relative;height:auto;aspect-ratio:16/9;display:block}.cap{position:static;margin:14px var(--g) 28px;width:fit-content}}.cap small{display:block;font-size:15px;font-weight:400;color:var(--soft)}
+.rbox{position:absolute;inset:0;background:#04080f}
+.ctl{position:absolute;inset:auto 0 0;display:flex;align-items:center;gap:clamp(8px,1.2vw,18px);padding:56px var(--g) 18px;background:linear-gradient(#04080f00,#04080fd9);font-weight:650;font-size:16px;transition:opacity .3s}
+.ctl button{flex:none;min-width:46px;height:46px;padding:0 14px;border-radius:8px;background:#080d18e6;transition:background .2s,color .2s}.ctl button:hover{background:var(--cy);color:#04121a}
+.ctl span{font-variant-numeric:tabular-nums;white-space:nowrap}
+#rp::before{content:"";display:block;margin:auto;width:14px;height:16px;border:solid currentColor;border-width:0 5px}#rp.off::before{width:0;height:0;border-color:transparent transparent transparent currentColor;border-width:9px 0 9px 15px}
+#rf::before{content:"";display:block;margin:auto;width:18px;height:18px;background:linear-gradient(currentColor,currentColor) 0 0/7px 2px,linear-gradient(currentColor,currentColor) 0 0/2px 7px,linear-gradient(currentColor,currentColor) 100% 0/7px 2px,linear-gradient(currentColor,currentColor) 100% 0/2px 7px,linear-gradient(currentColor,currentColor) 0 100%/7px 2px,linear-gradient(currentColor,currentColor) 0 100%/2px 7px,linear-gradient(currentColor,currentColor) 100% 100%/7px 2px,linear-gradient(currentColor,currentColor) 100% 100%/2px 7px;background-repeat:no-repeat}
+#rs{flex:1;min-width:0;height:46px;margin:0;appearance:none;-webkit-appearance:none;background:none;cursor:pointer;--p:0%}
+#rs::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:linear-gradient(90deg,var(--cy) var(--p),#ffffff47 var(--p))}#rs::-moz-range-track{height:6px;border-radius:3px;background:linear-gradient(90deg,var(--cy) var(--p),#ffffff47 var(--p))}
+#rs::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;margin-top:-6px;border-radius:50%;background:var(--ink)}#rs::-moz-range-thumb{width:18px;height:18px;border:0;border-radius:50%;background:var(--ink)}
+@media(hover:hover){.rbox.run:not(:hover):not(:focus-within) .ctl{opacity:0}}
+@media(max-aspect-ratio:4/3){.stage{height:auto;padding-top:clamp(84px,17vw,200px)}.stage h2{top:12px}.rbox{position:relative}.rbox:not(:fullscreen) .frame{position:relative;height:auto;aspect-ratio:16/9;display:block}.rbox:not(:fullscreen) .ctl{position:static;padding:10px var(--g) 18px;background:none;opacity:1!important}}
+.rbox:fullscreen .frame video{object-fit:contain}
+@media(max-width:560px){.rbox:not(:fullscreen) .ctl{flex-wrap:wrap}.rbox:not(:fullscreen) #rs{flex:1 0 100%;order:-1}#rt{margin-right:auto}}
 .w{display:inline-block;white-space:nowrap}.ch{display:inline-block}
 
 /* số liệu, logo dự án */
@@ -197,8 +209,8 @@ body:has(dialog[open]){overflow:hidden}
 
 <main>
 <section class="reel" id="showreel" data-n="Showreel"><div class="stage"><h2>Showreel</h2>
-  <button class="frame" id="reel" aria-label="Showreel"><video src="video/reel.mp4" poster="poster/reel.jpg" muted loop playsinline preload="metadata"></video></button>
-  <p class="cap" aria-hidden="true"><span id="cap"></span></p>
+  <div class="rbox" id="rbox"><button class="frame" id="reel" aria-label="Phát showreel có tiếng"><video src="video/reel.mp4" poster="poster/reel.jpg" muted loop playsinline preload="metadata"></video></button>
+  <div class="ctl"><button id="rp" aria-label="Dừng"></button><input id="rs" type="range" min="0" max="1" step="0.01" value="0" aria-label="Tua showreel"><span id="rt">0:00</span><button id="rm">Bật tiếng</button><button id="rf" aria-label="Toàn màn hình"></button></div></div>
 </div></section>
 
 <section class="pad" id="du-an" data-n="Tổng quan">
@@ -377,12 +389,20 @@ const move=()=>{
 const size=()=>{secs.forEach((s,a)=>clips[a].style.setProperty('--w',Math.sqrt(s.offsetHeight)));document.querySelectorAll('.rail').forEach(q=>q.nextElementSibling.hidden=q.scrollWidth<=q.clientWidth+4);move()};
 addEventListener('scroll',move,{passive:true});const ro=new ResizeObserver(size);ro.observe(document.body);size();
 
-// showreel tự chạy không tiếng (trình duyệt bắt buộc), bấm vào thì phát lại từ đầu có tiếng, bấm nữa thì tắt tiếng
+// showreel tự chạy không tiếng (trình duyệt bắt buộc). Bấm vào hình: lần đầu phát lại từ đầu có tiếng, sau đó là dừng/phát
 {
- const b=$('reel'),v=b.firstChild,say=()=>{const t=v.muted?'Bấm để xem lại từ đầu, có tiếng':'Bấm để tắt tiếng';$('cap').textContent=t;b.setAttribute('aria-label','Showreel. '+t)};
- b.onclick=()=>{v.muted=!v.muted;if(!v.muted)v.currentTime=0;v.play().catch(()=>{})};
- v.onvolumechange=say;say();
- new IntersectionObserver(([o])=>{if(!o.isIntersecting)v.pause();else if(!calm)v.play().catch(()=>{})}).observe(b);
+ const v=$('reel').firstChild,s=$('rs'),pl=$('rbox'),mm=x=>Math.floor(x/60)+':'+String(Math.floor(x%60)).padStart(2,0);let stop=calm,drag=false;
+ const go=()=>{stop=false;v.play().catch(()=>{})},halt=()=>{stop=true;v.pause()},tog=()=>v.paused?go():halt();
+ const show=()=>{const d=v.duration||0;if(!drag)s.value=v.currentTime;s.style.setProperty('--p',(d?s.value/d*100:0)+'%');$('rt').textContent=mm(+s.value)+' / '+mm(d);s.setAttribute('aria-valuetext',mm(+s.value))};
+ const say=()=>{$('rp').className=v.paused?'off':'';$('rp').setAttribute('aria-label',v.paused?'Phát':'Dừng');pl.classList.toggle('run',!v.paused);$('rm').textContent=v.muted?'Bật tiếng':'Tắt tiếng';$('reel').setAttribute('aria-label',v.muted?'Phát showreel có tiếng':v.paused?'Phát showreel':'Dừng showreel')};
+ const meta=()=>{s.max=v.duration||1;show()};v.onloadedmetadata=meta;meta();
+ $('reel').onclick=()=>{if(v.muted){v.muted=false;v.currentTime=0;go()}else tog()};
+ $('rp').onclick=tog;$('rm').onclick=()=>{v.muted=!v.muted};
+ s.oninput=()=>{drag=true;v.currentTime=+s.value;show()};s.onchange=()=>{drag=false};
+ s.onkeydown=e=>{const k={ArrowLeft:-5,ArrowRight:5}[e.key];if(k){e.preventDefault();v.currentTime=Math.min(Math.max(v.currentTime+k,0),v.duration||0)}};
+ $('rf').onclick=()=>document.fullscreenElement?document.exitFullscreen():pl.requestFullscreen?pl.requestFullscreen():v.webkitEnterFullscreen?.();
+ v.ontimeupdate=v.onseeked=show;v.onplay=v.onpause=v.onvolumechange=say;say();
+ new IntersectionObserver(([o])=>{if(!o.isIntersecting)v.pause();else if(!stop)v.play().catch(()=>{})}).observe(pl);
 }
 
 // cảnh nền từng dự án: chỉ chạy khi đang thấy trên màn hình
