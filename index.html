@@ -37,24 +37,25 @@ h1{font-size:inherit;display:contents;font-weight:900}
 .me{position:absolute;left:50%;bottom:0;height:88%;width:auto;max-width:none;transform:translate(calc(-50% + var(--mx,0px)),var(--my,0px));-webkit-mask:linear-gradient(#000 78%,#0000);mask:linear-gradient(#000 78%,#0000)}
 .first{position:absolute;top:clamp(20px,4vh,44px);left:var(--g);font-size:clamp(20px,2vw,30px);font-weight:700}
 .role{position:absolute;top:clamp(20px,4vh,44px);right:var(--g);font-size:clamp(16px,1.4vw,20px);font-weight:600;text-align:right}
-.foot{position:absolute;inset:auto var(--g) 28px;display:flex;justify-content:space-between;align-items:end;gap:20px}
-.foot p{max-width:22em;font-size:17px}.foot div{display:flex;flex-wrap:wrap;gap:10px;justify-content:end}
+.foot{position:absolute;inset:auto var(--g) 28px;display:flex;justify-content:end;align-items:end;gap:20px}
+.foot div{display:flex;flex-wrap:wrap;gap:10px;justify-content:end}
 
-/* showreel: khung nhỏ lớn dần thành toàn màn hình khi cuộn */
+/* showreel: luôn to hết khung; màn hình dọc thì khung ôm đúng 16:9 */
 .reel{position:relative;background:var(--bg)}
 .stage{position:relative;height:calc(100svh - 48px);overflow:hidden}
 .stage h2{position:absolute;inset:5vh 0 auto;text-align:center;font-size:clamp(52px,13vw,230px);line-height:1.1}
 .frame{position:absolute;inset:0;width:100%;height:100%;overflow:hidden;background:#04080f}
 .frame video{width:100%;height:100%;object-fit:cover;display:block}
-.cap{position:absolute;left:var(--g);bottom:28px;max-width:min(34em,86vw);padding:12px 18px;border-radius:8px;background:#080d18;font-weight:650;line-height:1.35;text-align:left;pointer-events:none}.cap small{display:block;font-size:15px;font-weight:400;color:var(--soft)}
+.cap{position:absolute;right:var(--g);bottom:28px;max-width:min(34em,86vw);padding:12px 18px;border-radius:8px;background:#080d18;font-weight:650;line-height:1.35;text-align:left;pointer-events:none}@media(max-aspect-ratio:4/3){.stage{height:auto;padding-top:clamp(84px,17vw,200px)}.stage h2{top:12px}.frame{position:relative;height:auto;aspect-ratio:16/9;display:block}.cap{position:static;margin:14px var(--g) 28px;width:fit-content}}.cap small{display:block;font-size:15px;font-weight:400;color:var(--soft)}
 .w{display:inline-block;white-space:nowrap}.ch{display:inline-block}
 
 /* số liệu, logo dự án */
 .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;padding-block:clamp(48px,7vw,110px) clamp(36px,5vw,72px)}
-.num{font-size:clamp(46px,6.4vw,104px);line-height:1.05;color:var(--cy)}.facts dd{color:var(--soft);max-width:22em;margin-top:6px}
+.num{font-size:clamp(46px,6.4vw,104px);line-height:1.05;color:var(--cy);font-variant-numeric:tabular-nums}.tot{grid-column:1/-1}.tot .num{font-size:clamp(58px,17.2vw,330px);line-height:.95;color:var(--ink);white-space:nowrap}.facts .tot dd{max-width:none;font-size:clamp(18px,2vw,28px);margin-top:14px}.facts dd{color:var(--soft);max-width:22em;margin-top:6px}
 .doors{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
 .doors a{text-decoration:none;font-weight:650;line-height:1.3;font-size:16px}
 .doors img{display:block;width:100%;aspect-ratio:1;border-radius:14px;margin-bottom:10px;transition:transform .35s cubic-bezier(.2,.9,.3,1.3)}
+.doors span{display:block;color:var(--soft);font-weight:400}
 .doors a:hover img{transform:translateY(-8px) rotate(-1.5deg)}
 
 /* phần mềm */
@@ -65,10 +66,15 @@ h1{font-size:inherit;display:contents;font-weight:900}
 .dock span{display:block;font-weight:400;color:var(--soft)}
 
 /* dự án */
-.job{--t:#123b5a;padding-block:clamp(56px,8vw,120px);background:radial-gradient(90% 60% at 12% 0,color-mix(in srgb,var(--t) 58%,transparent),transparent 72%)}
-.jh{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,26em);gap:clamp(18px,2.6vw,40px);align-items:center}
-.jh>img{width:clamp(84px,10vw,148px);height:auto;border-radius:16px;display:block}
-.jh p{color:var(--soft);font-size:18px;margin-top:4px}.jh ul{padding-left:18px}.jh li+li{margin-top:6px}
+.job{--t:#123b5a;padding-bottom:clamp(56px,8vw,120px);background:linear-gradient(color-mix(in srgb,var(--t) 42%,var(--bg)),var(--bg) 88%)}
+.ban{position:relative;display:grid;align-items:end;min-height:min(calc(100svh - 48px),900px);overflow:hidden;padding-block:120px clamp(28px,4vw,60px)}
+.bgv{position:absolute;inset:0;overflow:hidden}.bgv>*{width:100%;height:100%;object-fit:cover;display:block}
+.bgv::after{content:"";position:absolute;inset:0;background:linear-gradient(#080d1826,color-mix(in srgb,var(--t) 34%,#080d18a6) 52%,color-mix(in srgb,var(--t) 42%,var(--bg)))}
+.jh{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,27em);gap:clamp(14px,1.8vw,28px) clamp(24px,5vw,80px);align-items:end}
+.who,.jh h2{grid-column:1/-1}.who{display:flex;align-items:center;gap:18px}.who img{width:clamp(72px,7.5vw,116px);height:auto;border-radius:18px;display:block}
+.kind{padding:9px 18px;border-radius:8px;background:var(--ink);color:#080d18;font-size:clamp(16px,1.35vw,20px);line-height:1.3}
+.jh h2{text-shadow:0 2px 24px #080d1866;font-size:clamp(44px,8.6vw,150px);line-height:1.12}
+.jh p{font-size:clamp(18px,1.5vw,22px);font-weight:600}.jh ul{padding-left:18px;font-size:18px}.jh li+li{margin-top:6px}
 .rail{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding-inline:var(--g);padding:18px var(--g) 12px;scrollbar-width:none}
 .rail::-webkit-scrollbar{display:none}
 .card{--h:clamp(300px,33vw,480px);flex:none;width:calc(var(--h)*var(--r));scroll-snap-align:start;text-align:left;font-weight:650;line-height:1.35;font-size:16px;align-self:start}
@@ -81,6 +87,7 @@ h1{font-size:inherit;display:contents;font-weight:900}
 .sub{display:flex;align-items:baseline;gap:14px;padding-top:clamp(34px,4vw,56px)}.sub h3{font-size:clamp(22px,2.2vw,32px);font-stretch:115%;font-weight:750;line-height:1.2}.sub span{color:var(--soft)}
 .sub::after{content:"";flex:1;height:1px;background:color-mix(in srgb,var(--t) 60%,#a9bccb);align-self:center;transform-origin:0 50%}
 .jls{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}.jl{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 18px;border-radius:8px;background:#080d18;font-weight:650;font-size:16px;text-decoration:none;transition:background .2s,color .2s,transform .2s}.jl img{width:20px;height:20px;transition:filter .2s}.jl:hover{background:#f2f5f8;color:#04121a;transform:translateY(-2px)}.jl:hover img{filter:invert(1)}
+.sub span{color:#d3dbea}
 .mos{display:flex;flex-wrap:wrap;gap:12px;padding-top:18px}
 .mos button{--h:clamp(150px,19vw,290px);flex:var(--r) 1 calc(var(--r)*var(--h));max-width:calc(var(--r)*var(--h)*1.6);aspect-ratio:var(--r);border-radius:10px;overflow:hidden}
 .mos img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}.mos button:hover img{transform:scale(1.05)}
@@ -98,7 +105,7 @@ h1{font-size:inherit;display:contents;font-weight:900}
 /* hậu trường */
 .bts{padding-block:clamp(56px,8vw,120px)}
 .grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-top:34px}
-.grid figure{grid-column:span 2}.grid figure:nth-child(-n+2){grid-column:span 3}.grid figure:nth-child(n+6){grid-column:span 3}
+.grid figure{grid-column:span 2}
 .grid button{display:block;width:100%;aspect-ratio:3/2;border-radius:12px;overflow:hidden}.grid img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}.grid button:hover img{transform:scale(1.05)}
 figcaption{color:var(--soft);font-size:16px;margin-top:8px}
 
@@ -150,27 +157,26 @@ body:has(dialog[open]){overflow:hidden}
 @supports(animation-timeline:view()){@media(prefers-reduced-motion:no-preference){
  .wall{animation:cut 1.5s cubic-bezier(.65,0,.2,1) both,zoom linear both;animation-timeline:auto,scroll();animation-range:normal,0 100svh}@keyframes zoom{to{scale:1.3}}
  .big{animation:part linear both;animation-timeline:scroll();animation-range:0 90svh}@keyframes part{to{scale:1.35;opacity:.1}}
- .reel{height:230vh;view-timeline:--reel block}.stage{position:sticky;top:0}
- .frame{animation:grow linear both;animation-timeline:--reel;animation-range:contain 0% contain 72%}@keyframes grow{from{scale:.42;translate:0 14%;border-radius:48px}to{border-radius:0}}
- .cap{animation:cap linear both;animation-timeline:--reel;animation-range:contain 62% contain 78%}@keyframes cap{from{opacity:0;translate:0 24px}}
  .ch{animation:ch linear both;animation-timeline:view();animation-range:entry calc(var(--k)*3%) cover calc(16% + var(--k)*1.2%)}@keyframes ch{from{translate:0 .8em;rotate:14deg;opacity:0}}
  .stage .ch{animation:none}
  .mon{perspective:1500px}.scr{animation:tilt linear both;animation-timeline:view();animation-range:entry 0 cover 45%;transform-origin:50% 100%}@keyframes tilt{from{rotate:x 34deg;scale:.88}}
+ .ban{animation:open linear both;animation-timeline:view();animation-range:entry 10% cover 46%}@keyframes open{from{clip-path:inset(9% 7% 0 round 36px)}to{clip-path:inset(0)}}
+ .bgv>*{animation:drift linear both;animation-timeline:view()}@keyframes drift{from{scale:1.28;translate:0 -7%}to{scale:1.05;translate:0 7%}}
  .rail{perspective:1300px}@keyframes flow{0%{rotate:y -38deg;scale:.88}24%,76%{rotate:y 0deg;scale:1}100%{rotate:y 38deg;scale:.88}}
  .rise{animation:rise linear both;animation-timeline:view();animation-range:entry 0 entry 70%}
  @keyframes rise{from{opacity:.25;transform:translateY(70px)}}
- .jh>img{animation:pop linear both;animation-timeline:view();animation-range:entry 0 cover 32%}@keyframes pop{from{transform:scale(.4) rotate(-24deg)}70%{transform:scale(1.08) rotate(4deg)}}
+ .who img{animation:pop linear both;animation-timeline:view();animation-range:entry 0 cover 32%}@keyframes pop{from{transform:scale(.4) rotate(-24deg)}70%{transform:scale(1.08) rotate(4deg)}}
  .sub::after{animation:draw linear both;animation-timeline:view();animation-range:entry 0 cover 35%}@keyframes draw{from{transform:scaleX(0)}}
  .card,.mos button{animation:slide linear both;animation-timeline:view(block);animation-range:entry 0 entry 60%}
  .card{animation:slide linear both,flow linear both;animation-timeline:view(block),view(inline);animation-range:entry 0 entry 60%,cover}@keyframes slide{from{translate:calc(40px + var(--n,0)*46px) 0;opacity:.3}}
  .grid img{animation:pan linear both;animation-timeline:view()}@keyframes pan{from{object-position:50% 0;scale:1.14}to{object-position:50% 100%;scale:1}}
 }}
-@media(max-width:980px){.jh{grid-template-columns:auto minmax(0,1fr)}.jh ul{grid-column:1/-1}.mon{grid-template-columns:minmax(0,1fr)}.tabs{grid-template-columns:repeat(2,minmax(0,1fr))}#tl a{font-size:0;padding:0}#tl a[aria-current]{font-size:14px;padding:0 8px;flex-shrink:0;flex-basis:auto}}
+@media(max-width:980px){.jh{grid-template-columns:minmax(0,1fr)}.mon{grid-template-columns:minmax(0,1fr)}.tabs{grid-template-columns:repeat(2,minmax(0,1fr))}#tl a{font-size:0;padding:0}#tl a[aria-current]{font-size:14px;padding:0 8px;flex-shrink:0;flex-basis:auto}}
 @media(max-width:700px){
  header{height:auto;min-height:0;max-height:none;aspect-ratio:auto;padding:76px 0 24px}
  .big{position:relative;inset:auto;justify-content:center;gap:.22em;font-size:19vw;line-height:1.2;padding:0}
  .me{position:relative;display:block;height:auto;width:86%;margin-top:-6vw}
- .foot{position:relative;inset:auto;margin:-40px var(--g) 0;display:block}.foot div{justify-content:start;margin-top:16px}.foot p{max-width:none}
+ .foot{position:relative;inset:auto;margin:-40px var(--g) 0;display:block}.foot div{justify-content:start;margin-top:16px}
  .ways{grid-template-columns:minmax(0,1fr)}.ways a{flex-direction:row;align-items:center;gap:18px}.ways img{width:46px;height:46px}
  .facts,.more{grid-template-columns:minmax(0,1fr)}.doors{display:flex;overflow-x:auto;margin-inline:calc(var(--g)*-1);padding-inline:var(--g);scrollbar-width:none}.doors a{flex:0 0 42vw;padding-top:10px}
  .bar div,.bar a{flex:1 0 100%}.bar a{justify-content:center}.bar button{flex:1}.ways b{font-size:clamp(13px,3.9vw,18px)}.ways a{padding:18px;gap:14px}
@@ -186,33 +192,34 @@ body:has(dialog[open]){overflow:hidden}
   <div class="big"><h1 aria-label="Nguyễn Lê Tấn Lộc"><span>Tấn</span><span>Lộc</span></h1></div>
   <img class="me" src="loc.png" width="1015" height="1424" alt="Chân dung Tấn Lộc, áo thun đen, đeo kính, khoanh tay">
   <p class="first" aria-hidden="true">Nguyễn Lê Tấn Lộc</p><p class="role">Video Editor<br>TP.HCM</p>
-  <div class="foot"><p>Tôi dựng video ngắn cho TikTok, Reels và video dài cho YouTube.</p><div><a class="btn hot" href="#du-an">Xem video</a><a class="btn" href="#hau-truong">Hậu trường</a></div></div>
+  <div class="foot"><div><a class="btn hot" href="#du-an">Xem video</a><a class="btn" href="#hau-truong">Hậu trường</a></div></div>
 </header>
 
 <main>
 <section class="reel" id="showreel" data-n="Showreel"><div class="stage"><h2>Showreel</h2>
-  <button class="frame" id="reel" aria-label="Mở video đang chiếu trong showreel"><video src="video/reel.mp4" poster="poster/reel.jpg" muted loop playsinline preload="metadata"></video></button>
-  <p class="cap" aria-hidden="true"><small>Đang chiếu, bấm để xem cả video</small><span id="cap"></span></p>
+  <button class="frame" id="reel" aria-label="Showreel"><video src="video/reel.mp4" poster="poster/reel.jpg" muted loop playsinline preload="metadata"></video></button>
+  <p class="cap" aria-hidden="true"><span id="cap"></span></p>
 </div></section>
 
 <section class="pad" id="du-an" data-n="Tổng quan">
   <dl class="facts">
-    <div><dt class="num">49.1K</dt><dd>lượt xem từ 2 dự án thực tế trước khi vào STAG</dd></div>
-    <div><dt class="num">29</dt><dd>video đã đăng cho STAG trong kỳ thực tập, từ 16/09 đến 30/11/2026</dd></div>
+    <div class="tot"><dt class="num">160.280</dt><dd>lượt xem từ tất cả dự án, cộng trên TikTok, YouTube và Facebook</dd></div>
+    <div><dt class="num">3.098</dt><dd>lượt tim</dd></div>
+    <div><dt class="num">118</dt><dd>bài đăng, tính đến 29/12/2026</dd></div>
     <div><dt class="num">+667%</dt><dd>lượt tương tác ở chiến dịch Giảng Đường Mini</dd></div>
   </dl>
   <div class="doors rise" id="doors"></div>
 </section>
 
-<section class="tools pad" id="phan-mem" data-n="Phần mềm">
-  <h2 class="rise">Đồ nghề của tôi</h2>
+<section class="tools pad" id="ky-nang" data-n="Kỹ năng">
+  <h2 class="rise">Kỹ năng</h2>
   <ul class="dock" id="dock"></ul>
 </section>
 
 <div id="jobs"></div>
 
-<section class="desk pad" id="ban-dung" data-n="Bàn dựng" style="--c:#1b5179">
-  <h2 class="rise">Bàn dựng</h2><p class="lead">Màn hình làm việc thật: timeline trong DaVinci Resolve, thumbnail trong Photoshop và mô hình 3D trong Blender.</p>
+<section class="desk pad" id="timeline" data-n="Timeline" style="--c:#1b5179">
+  <h2 class="rise">Timeline</h2><p class="lead">Màn hình làm việc thật: timeline trong DaVinci Resolve, thumbnail trong Photoshop và mô hình 3D trong Blender.</p>
   <div class="mon"><button class="scr" id="scr" aria-label="Phóng to màn hình đang chọn"><img src="img/tl-1.jpg" alt=""></button><div class="tabs" id="tabs"></div></div>
 </section>
 
@@ -228,7 +235,7 @@ body:has(dialog[open]){overflow:hidden}
 </main>
 
 <footer class="pad" id="lien-he" data-n="Liên hệ" style="--c:#1f8796">
-  <h2 class="rise">Liên hệ</h2>
+  <h2 class="rise">Thông tin liên hệ</h2>
   <div class="ways">
     <a href="https://www.facebook.com/tan.loc.593414" target="_blank" rel="noopener"><img src="logo/facebook.svg" alt=""><div><b>Tấn Lộc</b><span>Nhắn qua Facebook</span></div></a>
     <a href="mailto:tanlocnguyenle@gmail.com" data-copy="tanlocnguyenle@gmail.com"><img src="logo/gmail.svg" alt=""><div><b>tanlocnguyenle@gmail.com</b><span>Gửi Gmail</span></div></a>
@@ -252,7 +259,7 @@ body:has(dialog[open]){overflow:hidden}
 // Mỗi dự án có nhiều mục: g:[[tên mục, 'v' video hoặc 'p' ảnh, [danh sách]]].
 const tt='https://www.tiktok.com/@alexhuynh.news/video/', yt='https://youtu.be/', fb='https://www.facebook.com/reel/', L=3/2, W=16/9, V=9/16;
 const jobs=[
- {id:'stag',logo:'stag',c:'#2410ee',name:'STAG Việt Nam',when:'Video Editor Intern, 09/2026 đến nay',at:{facebook:'https://www.facebook.com/stag.vn',tiktok:'https://www.tiktok.com/@alexhuynh.news',youtube:'https://www.youtube.com/@alexhuynh.official'},
+ {id:'stag',logo:'stag',c:'#2410ee',name:'STAG Việt Nam',kind:'Thực tập',when:'Video Editor Intern, 03/09/2026 đến 30/11/2026',at:{facebook:'https://www.facebook.com/stag.vn',tiktok:'https://www.tiktok.com/@alexhuynh.news',youtube:'https://www.youtube.com/@alexhuynh.official'},
   did:['Dựng TikTok “Đọc báo cùng Alex” và YouTube Alex Huỳnh Official','19 video TikTok và 10 video YouTube đã đăng trong kỳ thực tập','Đồ họa chuyển động, biểu đồ tài chính, phụ đề, âm thanh'],
   g:[['Video ngắn TikTok','v',[
      ['bau-cu','Đảng Dân chủ nắm trọn Quốc hội Mỹ: kinh tế thế giới sẽ đổi chiều thế nào?','5:50','v',tt+'7704546356324519175'],
@@ -264,39 +271,40 @@ const jobs=[
      ['d131-tuan-48','D131 tuần 48: Có phải vì mình đầu tư kém nên mới lỗ','12:57','h',yt+'V7Fm0m6qa4w'],
      ['696-tuan-20','696 tuần 20: Quy tắc đầu tư giúp mình vượt qua giai đoạn tồi tệ nhất của thị trường','10:47','h',yt+'UnjkjMWSqbo'],
      ['d131-tuan-46','D131 tuần 46: Doanh nghiệp lãi kỷ lục, sao mình lỗ kỷ lục','14:30','h',yt+'w6m-aiDy8B8']]]]},
- {id:'sen-say-xua',logo:'sen',c:'#d6249f',name:'Sen Say Xưa',when:'Dự án văn hóa, 2026',at:{facebook:'https://www.facebook.com/profile.php?id=61579510820173',tiktok:'https://www.tiktok.com/@sensaysua'},
+ {id:'sen-say-xua',logo:'sen',c:'#d6249f',name:'Sen Say Xưa',kind:'Dự án môn học',when:'Dự án văn hóa, 2026',at:{facebook:'https://www.facebook.com/profile.php?id=61579510820173',tiktok:'https://www.tiktok.com/@sensaysua'},
   did:['Dựng phim và sản xuất hình ảnh truyền thông','Thumbnail cho các tập nội dung','Pop-up store dựng 3D trong Blender'],
   g:[['Video','v',[['popstore-3d','Pop-up store Sen Say Xưa','0:32','h',fb+'1570397257890845'],['pov-nong-dan','POV: một ngày làm nông dân tại Đồng Tháp','0:36','v',fb+'1367523558531787'],['dong-thap','Chuyến đi Đồng Tháp','0:50','v',fb+'2839612819714142'],['bep-say-sua','Bếp Say Sưa, tập 1: Sen sánh','3:39','h',fb+'1626318268647421']]],
    ['Thiết kế 3D','p',[['sen-3d3',W,'Pop-up store, bản render'],['sen-3d1',W,'Dựng pop-up store trong Blender'],['sen-3d2',W,'Khung 3D của pop-up store']]],
    ['Thumbnail','p',[['sen-t1',W,'Thumbnail Nghe sen kể chuyện'],['sen-t2',W,'Thumbnail Nhật kí làm nghề, tập 1'],['sen-t3',W,'Thumbnail Nhật kí làm nghề, tập 2'],['sen-t4',W,'Thumbnail Tinh hoa của đất, tâm huyết của người']]],
    ['Ảnh hậu trường','p',[['sen-p1',L,'Quay ở đầm sen'],['sen-studio',W,'Quay món ăn trong studio'],['sen-p2',L,'Quay trong studio']]]]},
- {id:'giang-duong-mini',logo:'giangduong',c:'#f26522',name:'Giảng Đường Mini',when:'Video Editor, 02/02 đến 12/04/2026',at:{facebook:'https://www.facebook.com/giangduongminii/reels/'},
-  did:['Dựng 29 Reels trong chiến dịch 63 bài đăng','30.2K lượt xem, 1.5K lượt tương tác'],
+ {id:'giang-duong-mini',logo:'giangduong',c:'#f26522',name:'Giảng Đường Mini',kind:'Kiến tập',when:'Video Editor, 02/02 đến 12/04/2026',at:{facebook:'https://www.facebook.com/giangduongminii/reels/'},
+  did:['Dựng Reels cho chiến dịch truyền thông của Giảng Đường Mini','Thiết kế thumbnail cho từng nội dung'],
   g:[['Video','v',[['tong-ket','Tổng kết chiến dịch','0:46','h'],['hoc-online','Series Học online, tập 2','0:39','v',fb+'2166338240858794'],['hoc-online-3','Series Học online, tập 3','0:47','v',fb+'1664562998063732']]],
    ['Thumbnail','p',[['gd-1',V,'Thumbnail: vượt qua nỗi sợ môn Ngữ văn'],['gd-2',V,'Thumbnail: POV một ngày làm thầy giáo'],['gd-3',V,'Thumbnail: series Học online, tập 2'],['gd-4',V,'Thumbnail: ở lớp học đông'],['gd-5',V,'Thumbnail: ngày thành lập Đoàn 26/3'],['gd-6',V,'Thumbnail: tự tin bứt phá']]],
    ['Ảnh hậu trường','p',[['gd-bts',L,'Buổi quay Giảng Đường Mini']]]]},
- {id:'hoa-lan',logo:'hoalan',c:'#a02be0',name:'Hoa Lan Nhớ Bình Chánh',when:'Video Editor, 19/05 đến 07/07/2026',at:{facebook:'https://www.facebook.com/Hoalandendrocongnghiep/reels/',tiktok:'https://www.tiktok.com/@hoalannhobinhchanh2015'},
+ {id:'hoa-lan',logo:'hoalan',c:'#a02be0',name:'Hoa Lan Nhớ Bình Chánh',kind:'Kết nối với doanh nghiệp',when:'Video Editor, 19/05 đến 07/07/2026',at:{facebook:'https://www.facebook.com/Hoalandendrocongnghiep/reels/',tiktok:'https://www.tiktok.com/@hoalannhobinhchanh2015'},
   did:['Cắt dựng, làm màu và xử lý âm thanh cho Reels, TikTok','Phối hợp quay tại nhà vườn'],
   g:[['Video','v',[['bach-khoa-dendro','Bách khoa Dendro, tập 1','1:06','v',fb+'1727969105205990'],['bach-khoa-dendro-3','Bách khoa Dendro, tập 3','1:08','v',fb+'1061202719921066'],['hoa-lan-vuon','Một vòng vườn lan','0:34','v',fb+'1342642994740880']]]]},
- {id:'iris',logo:'iris',c:'#6a36ff',name:'IRIS AMC',when:'On-set Assistant, 2025',
+ {id:'iris',logo:'iris',c:'#6a36ff',name:'IRIS AMC',kind:'On-set Helper',when:'Phim trường TVC, 2025',
   did:['Hỗ trợ hiện trường series TVC Techcombank “Mỗi Ngày Thêm Giá Trị”','Quản lý thiết bị, đạo cụ và call sheet'],
   g:[['Ảnh hậu trường','p',[['iris-1',L,'Trên phim trường IRIS AMC'],['iris-3',L,'Bối cảnh căng-tin'],['iris-2',L,'Khu máy quay và monitor'],['iris-4',L,'Cùng ê-kíp giữa hai cảnh quay']]]]}];
 const soft=[['capcut','CapCut','Video ngắn'],['davinci','DaVinci Resolve','Dựng, chỉnh màu'],['pr','Premiere Pro','Dựng phim'],['ae','After Effects','Chuyển động'],['ps','Photoshop','Thumbnail'],['lr','Lightroom','Chỉnh ảnh'],['blender','Blender','Tạo hình 3D'],['docs','Google Docs','Kịch bản'],['sheets','Google Sheets','Kế hoạch']];
 const desk=[['tl-1','davinci','Infographic số liệu'],['tl-3','davinci','Dựng video recap'],['ps-talkshow','ps','Thumbnail talkshow'],['sen-3d1','blender','Pop-up store Sen Say Xưa'],['sen-3d2','blender','Khung 3D của pop-up store']];
-const bts=[['bts-dung-den','Dựng đèn trong studio'],['bts-tvc','Trên set quay trong căn hộ'],['bts-gimbal','Ráp thiết bị trước giờ quay'],['bts-studio','Trông cảnh quay'],['bts-hop','Họp nhóm trước khi bấm máy'],['bts-may','Dựng ngay tại sự kiện'],['credit','Tên trong credit phim, mục Editor']];
+const bts=[['bts-dung-den','Dựng đèn trong studio'],['bts-tvc','Trên set quay trong căn hộ'],['bts-gimbal','Ráp thiết bị trước giờ quay']];
 
 const ext=f=>f+(/^(ae|pr|ps|lr)$/.test(f)?'.svg':'.png');
 const $=i=>document.getElementById(i), r=k=>k=='v'?V:W, calm=matchMedia('(prefers-reduced-motion:reduce)').matches, mouse=matchMedia('(hover:hover) and (pointer:fine)').matches;
 // mọi thứ mở được trong khung xem, gom theo nhóm để nút Trước/Sau đi trong nhóm đó
-const sets={video:jobs.flatMap(j=>j.g.filter(g=>g[1]=='v').flatMap(g=>g[2].map(([f,t,,q,url])=>({f,t,s:j.name,url,q:r(q),lg:j.logo,vid:1})))),desk:desk.map(([f,,t])=>({f,t,s:'Bàn dựng'})),bts:bts.map(([f,t])=>({f,t,s:'Hậu trường'}))};
+const sets={video:jobs.flatMap(j=>j.g.filter(g=>g[1]=='v').flatMap(g=>g[2].map(([f,t,,q,url])=>({f,t,s:j.name,url,q:r(q),lg:j.logo,vid:1})))),desk:desk.map(([f,,t])=>({f,t,s:'Timeline'})),bts:bts.map(([f,t])=>({f,t,s:'Hậu trường'}))};
 jobs.forEach(j=>j.g.forEach((g,k)=>{if(g[1]=='p')sets[j.id+k]=g[2].map(([f,,t])=>({f,t,s:j.name,lg:j.logo}))}));
 let n=0;
 $('jobs').innerHTML=jobs.map(j=>`<section class="job" id="${j.id}" data-n="${j.name}" style="--t:${j.c};--c:color-mix(in srgb,${j.c} 55%,#123b5a)">
- <div class="jh pad"><img src="logo/${j.logo}.jpg" alt="Logo ${j.name}" width="148" height="148"><div class="rise"><h2>${j.name}</h2><p>${j.when}</p><div class="jls">${Object.entries(j.at||{}).map(([k,u])=>`<a class="jl" href="${u}" target="_blank" rel="noopener"><img src="logo/${k}-w.svg" alt="">${{facebook:'Trang Facebook',tiktok:'Kênh TikTok',youtube:'Kênh YouTube'}[k]}</a>`).join('')}</div></div><ul class="rise">${j.did.map(d=>`<li>${d}</li>`).join('')}</ul></div>
+ <div class="ban"><div class="bgv">${j.id=='iris'?'<img loading="lazy" src="bg/iris.jpg" alt="">':`<video src="bg/${j.id}.mp4" poster="bg/${j.id}.jpg" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>`}</div>
+ <div class="jh pad"><div class="who"><img src="logo/${j.logo}.jpg" alt="Logo ${j.name}" width="148" height="148"><b class="kind">${j.kind}</b></div><h2>${j.name}</h2><div class="rise"><p>${j.when}</p><div class="jls">${Object.entries(j.at||{}).map(([k,u])=>`<a class="jl" href="${u}" target="_blank" rel="noopener"><img src="logo/${k}-w.svg" alt="">${{facebook:'Trang Facebook',tiktok:'Kênh TikTok',youtube:'Kênh YouTube'}[k]}</a>`).join('')}</div></div><ul class="rise">${j.did.map(d=>`<li>${d}</li>`).join('')}</ul></div></div>
  ${j.g.map(([h,kind,list],k)=>`<div class="sub pad"><h3>${h}</h3><span>${list.length} ${kind=='v'?'video':'ảnh'}</span></div>`+(kind=='v'
  ?`<div class="rail">${list.map(([f,t,d,q],i)=>`<button class="card ${q=='h'?'w':''}" style="--r:${r(q)};--n:${i}" data-set="video" data-i="${n++}" data-f="${f}"><span class="pic"><img loading="lazy" src="poster/${f}.jpg" alt=""><span class="play">${d}</span></span>${t}</button>`).join('')}</div><div class="step pad" hidden><button aria-label="Lùi lại" data-d="-1">←</button><button aria-label="Xem tiếp" data-d="1">→</button></div>`
  :`<div class="mos pad ${list[0][1]>1&&list.length>2?(list.length%3?'k2':'k3'):''}">${list.map(([f,q,t],i)=>`<button style="--r:${q};--n:${i}" data-set="${j.id+k}" data-i="${i}"><img loading="lazy" src="img/${f}.jpg" alt="${t}"></button>`).join('')}</div>`)).join('')}</section>`).join('');
-$('doors').innerHTML=jobs.map(j=>`<a href="#${j.id}"><img src="logo/${j.logo}.jpg" alt="">${j.name}</a>`).join('');
+$('doors').innerHTML=jobs.map(j=>`<a href="#${j.id}"><img src="logo/${j.logo}.jpg" alt="">${j.name}<span>${j.kind}</span></a>`).join('');
 $('dock').innerHTML=soft.map(([f,t,d])=>`<li><img src="logo/${ext(f)}" alt="">${t}<span>${d}</span></li>`).join('');
 $('tabs').innerHTML=desk.map(([,l,t],i)=>`<button data-tab="${i}" aria-pressed="${!i}"><img src="logo/${ext(l)}" alt="">${t}</button>`).join('');
 $('bts').innerHTML=bts.map(([f,t],i)=>`<figure class="rise"><button data-set="bts" data-i="${i}" aria-label="Phóng to: ${t}"><img loading="lazy" src="img/${f}.jpg" alt=""></button><figcaption>${t}</figcaption></figure>`).join('');
@@ -369,16 +377,16 @@ const move=()=>{
 const size=()=>{secs.forEach((s,a)=>clips[a].style.setProperty('--w',Math.sqrt(s.offsetHeight)));document.querySelectorAll('.rail').forEach(q=>q.nextElementSibling.hidden=q.scrollWidth<=q.clientWidth+4);move()};
 addEventListener('scroll',move,{passive:true});const ro=new ResizeObserver(size);ro.observe(document.body);size();
 
-// showreel: biết đang chiếu video nào để ghi tên và mở đúng video đó. Mỗi dòng: [giây bắt đầu, video] hoặc [giây, trái, giữa, phải]
+// showreel tự chạy không tiếng (trình duyệt bắt buộc), bấm vào thì phát lại từ đầu có tiếng, bấm nữa thì tắt tiếng
 {
- const cues=[[0,"popstore-3d"],[1.5,"bach-khoa-dendro-3","bach-khoa-dendro","hoa-lan-vuon"],[3.2,"d131-tuan-48"],[4.7,"pov-nong-dan","dong-thap","hoc-online"],[6.4,"bep-say-sua"],[7.8,"bau-cu","mwg","bds-the-chap"],[9.5,"popstore-3d"],[10.9,"hoc-online-3","bach-khoa-dendro-3","hoc-online"],[12.6,"tong-ket"],[13.9,"696-tuan-20"],[15.4,"ap-thue-20","benh-vien-cong","bach-khoa-dendro"],[17.1,"popstore-3d"]];
- const v=$('reel').firstChild,at=()=>cues.findLast(c=>c[0]<=v.currentTime+.02),pick=x=>{ // x: vị trí bấm, 0 đến 1 theo khung video (đã trừ phần bị cắt)
-  const c=at(),b=v.getBoundingClientRect(),full=Math.max(b.width,b.height*W);return c.length<3?c[1]:c[1+Math.min(Math.max(Math.floor((.5+(x-.5)*b.width/full)*3),0),2)]};
- const name=()=>{const c=at(),t=[...new Set((c[2]&&v.clientWidth<v.clientHeight?[c[2]]:c.slice(1)).map(f=>sets.video.find(o=>o.f==f).s))].join(', ');if($('cap').textContent!=t)$('cap').textContent=t};
- if(v.requestVideoFrameCallback){const f=()=>{name();v.requestVideoFrameCallback(f)};f()}else{v.ontimeupdate=name;name()}
- $('reel').onclick=e=>{const b=v.getBoundingClientRect(),f=pick(e.detail?(e.clientX-b.x)/b.width:.5);show('video',sets.video.findIndex(o=>o.f==f),v)};
- if(!calm)new IntersectionObserver(([o])=>o.isIntersecting?v.play().catch(()=>{}):v.pause()).observe($('reel'));
+ const b=$('reel'),v=b.firstChild,say=()=>{const t=v.muted?'Bấm để xem lại từ đầu, có tiếng':'Bấm để tắt tiếng';$('cap').textContent=t;b.setAttribute('aria-label','Showreel. '+t)};
+ b.onclick=()=>{v.muted=!v.muted;if(!v.muted)v.currentTime=0;v.play().catch(()=>{})};
+ v.onvolumechange=say;say();
+ new IntersectionObserver(([o])=>{if(!o.isIntersecting)v.pause();else if(!calm)v.play().catch(()=>{})}).observe(b);
 }
+
+// cảnh nền từng dự án: chỉ chạy khi đang thấy trên màn hình
+if(!calm){const o=new IntersectionObserver(a=>a.forEach(e=>e.isIntersecting?e.target.play().catch(()=>{}):e.target.pause()));document.querySelectorAll('.ban video').forEach(v=>o.observe(v))}
 
 // số đếm lên khi vừa cuộn tới
 if(!calm)document.querySelectorAll('.num').forEach(e=>{
