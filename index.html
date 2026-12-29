@@ -87,7 +87,7 @@ h1{font-size:inherit;display:contents;font-weight:900}
 .kind{padding:9px 18px;border-radius:8px;background:var(--ink);color:#080d18;font-size:clamp(16px,1.35vw,20px);line-height:1.3}
 .jh h2{text-shadow:0 2px 24px #080d1866;font-size:clamp(44px,8.6vw,150px);line-height:1.12}
 .jh p{font-size:clamp(18px,1.5vw,22px);font-weight:600}.jh ul{padding-left:18px;font-size:18px}.jh li+li{margin-top:6px}
-.rail{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding-inline:var(--g);padding:18px var(--g) 12px;scrollbar-width:none}
+.rail{display:flex;gap:16px;overflow:auto hidden;scroll-snap-type:x proximity;scroll-padding-inline:var(--g);padding:18px var(--g) 12px;scrollbar-width:none}
 .rail::-webkit-scrollbar{display:none}
 .card{--h:clamp(300px,33vw,480px);flex:none;width:calc(var(--h)*var(--r));scroll-snap-align:start;text-align:left;font-weight:650;line-height:1.35;font-size:16px;align-self:start}
 .pic{display:block;position:relative;aspect-ratio:var(--r);border-radius:12px;overflow:hidden;background:var(--sea);margin-bottom:12px;transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .2s ease-out}
@@ -148,7 +148,7 @@ dialog{overflow:hidden}#box{position:relative;min-height:0;container-type:size}#
 .bar{position:relative;display:flex;flex-wrap:wrap;gap:10px 12px;align-items:center;max-width:1240px;width:100%;margin:auto}
 .bar div{flex:1 1 240px}.bar b{display:block;font-size:18px;line-height:1.3}.bar span{color:var(--soft);font-size:15px}
 .bar button{min-height:46px;padding:0 18px;border-radius:8px;background:var(--sea);font-weight:650}.bar button:hover{background:#1b5179}.bar a{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 18px;border-radius:8px;background:#f2f5f8;color:#04121a;font-weight:700;text-decoration:none}.bar a span{color:inherit;font-size:16px}#box video{outline:0}.bar a[hidden]{display:none}.bar a:hover{background:#fff}.bar a img{width:20px;height:20px;filter:invert(1)}.bar #x{background:var(--cy);color:#04121a}
-body:has(dialog[open]){overflow:hidden}
+html:has(dialog[open]){overflow:hidden;scrollbar-gutter:stable}
 @media(min-width:981px){
  dialog[open]{grid-template:minmax(0,1fr)/minmax(0,1fr) clamp(300px,26vw,400px);gap:28px;padding:24px 28px}
  .bar{height:100%;margin:0;flex-flow:row wrap;align-content:flex-start;gap:12px}.bar>div:not(#list){flex:1 0 100%}
@@ -190,7 +190,7 @@ body:has(dialog[open]){overflow:hidden}
  .me{position:relative;display:block;height:auto;width:86%;margin-top:-6vw}
  .foot{position:relative;inset:auto;margin:-40px var(--g) 0;display:block}.foot div{justify-content:start;margin-top:16px}
  .ways{grid-template-columns:minmax(0,1fr)}.ways a{flex-direction:row;align-items:center;gap:18px}.ways img{width:46px;height:46px}
- .facts,.more{grid-template-columns:minmax(0,1fr)}.doors{display:flex;overflow-x:auto;margin-inline:calc(var(--g)*-1);padding-inline:var(--g);scrollbar-width:none}.doors a{flex:0 0 42vw;padding-top:10px}
+ .facts,.more{grid-template-columns:minmax(0,1fr)}.doors{display:flex;overflow:auto hidden;margin-inline:calc(var(--g)*-1);padding-inline:var(--g);scrollbar-width:none}.doors a{flex:0 0 42vw;padding-top:10px}
  .bar div,.bar a{flex:1 0 100%}.bar a{justify-content:center}.bar button{flex:1}.ways b{font-size:clamp(13px,3.9vw,18px)}.ways a{padding:18px;gap:14px}
  .card{--h:380px}.card.w{--h:190px}.grid figure:nth-child(n){grid-column:1/-1}.dock li{flex-basis:28%}.dock img{width:66px;height:66px}
  .mos button{--h:130px}.mos.k3 button{flex-basis:45%}.tabs button{padding:10px}
@@ -235,8 +235,8 @@ body:has(dialog[open]){overflow:hidden}
   <div class="mon"><button class="scr" id="scr" aria-label="Phóng to màn hình đang chọn"><img src="img/tl-1.jpg" alt=""></button><div class="tabs" id="tabs"></div></div>
 </section>
 
-<section class="bts pad" id="hau-truong" data-n="Hậu trường">
-  <h2 class="rise">Hậu trường</h2><p class="lead">Trước khi thành video là dựng đèn, ráp máy và rất nhiều giờ ngồi cùng cả đội.</p>
+<section class="bts pad" id="hau-truong" data-n="Hậu trường môn học">
+  <h2 class="rise">Hậu trường dự án quay các môn học</h2>
   <div class="grid" id="bts"></div>
 </section>
 
@@ -275,8 +275,8 @@ const jobs=[
   did:['Dựng TikTok “Đọc báo cùng Alex” và YouTube Alex Huỳnh Official','19 video TikTok và 10 video YouTube đã đăng trong kỳ thực tập','Đồ họa chuyển động, biểu đồ tài chính, phụ đề, âm thanh'],
   g:[['Video ngắn TikTok','v',[
      ['bau-cu','Đảng Dân chủ nắm trọn Quốc hội Mỹ: kinh tế thế giới sẽ đổi chiều thế nào?','5:50','v',tt+'7704546356324519175'],
-     ['benh-vien-cong','Vì sao bệnh viện công luôn quá tải?','6:26','v',fb+'1728050615359419'],
-     ['ap-thue-20','Thỏa thuận thương mại Việt - Mỹ: chiến thắng của Việt Nam?','4:30','v',fb+'1681142513755959'],
+     ['benh-vien-cong','Vì sao bệnh viện công luôn quá tải?','6:26','v',tt+'7723203445917863220'],
+     ['ap-thue-20','Thỏa thuận thương mại Việt - Mỹ: chiến thắng của Việt Nam?','4:30','v',tt+'7719907163832864021'],
      ['mwg','Kinh tế Việt Nam 2026 ra sao? Một báo cáo tài chính tiết lộ nhiều điều','5:34','v',tt+'7712750290075766036'],
      ['bds-the-chap','4,5 triệu tỷ thế chấp nhà đất: ngân hàng có đang gặp nguy?','4:21','v']]],
    ['Video dài YouTube','v',[
@@ -302,12 +302,12 @@ const jobs=[
   g:[['Ảnh hậu trường','p',[['iris-1',L,'Trên phim trường IRIS AMC'],['iris-3',L,'Bối cảnh căng-tin'],['iris-2',L,'Khu máy quay và monitor'],['iris-4',L,'Cùng ê-kíp giữa hai cảnh quay']]]]}];
 const soft=[['capcut','CapCut','Video ngắn'],['davinci','DaVinci Resolve','Dựng, chỉnh màu'],['pr','Premiere Pro','Dựng phim'],['ae','After Effects','Chuyển động'],['ps','Photoshop','Thumbnail'],['lr','Lightroom','Chỉnh ảnh'],['blender','Blender','Tạo hình 3D'],['docs','Google Docs','Kịch bản'],['sheets','Google Sheets','Kế hoạch']];
 const desk=[['tl-1','davinci','Infographic số liệu'],['tl-3','davinci','Dựng video recap'],['ps-talkshow','ps','Thumbnail talkshow'],['sen-3d1','blender','Pop-up store Sen Say Xưa'],['sen-3d2','blender','Khung 3D của pop-up store']];
-const bts=[['bts-dung-den','Dựng đèn trong studio'],['bts-tvc','Trên set quay trong căn hộ'],['bts-gimbal','Ráp thiết bị trước giờ quay']];
+const bts=[['bts-dung-den','Dựng đèn trong studio'],['bts-tvc','Trên set quay trong căn hộ'],['bts-gimbal','Trên set quay trong căn hộ']];
 
 const ext=f=>f+(/^(ae|pr|ps|lr)$/.test(f)?'.svg':'.png');
 const $=i=>document.getElementById(i), r=k=>k=='v'?V:W, calm=matchMedia('(prefers-reduced-motion:reduce)').matches, mouse=matchMedia('(hover:hover) and (pointer:fine)').matches;
 // mọi thứ mở được trong khung xem, gom theo nhóm để nút Trước/Sau đi trong nhóm đó
-const sets={video:jobs.flatMap(j=>j.g.filter(g=>g[1]=='v').flatMap(g=>g[2].map(([f,t,,q,url])=>({f,t,s:j.name,url,q:r(q),lg:j.logo,vid:1})))),desk:desk.map(([f,,t])=>({f,t,s:'Timeline'})),bts:bts.map(([f,t])=>({f,t,s:'Hậu trường'}))};
+const sets={video:jobs.flatMap(j=>j.g.filter(g=>g[1]=='v').flatMap(g=>g[2].map(([f,t,,q,url])=>({f,t,s:j.name,url,q:r(q),lg:j.logo,vid:1})))),desk:desk.map(([f,,t])=>({f,t,s:'Timeline'})),bts:bts.map(([f,t])=>({f,t,s:'Hậu trường dự án quay các môn học'}))};
 jobs.forEach(j=>j.g.forEach((g,k)=>{if(g[1]=='p')sets[j.id+k]=g[2].map(([f,,t])=>({f,t,s:j.name,lg:j.logo}))}));
 let n=0;
 $('jobs').innerHTML=jobs.map(j=>`<section class="job" id="${j.id}" data-n="${j.name}" style="--t:${j.c};--c:color-mix(in srgb,${j.c} 55%,#123b5a)">
