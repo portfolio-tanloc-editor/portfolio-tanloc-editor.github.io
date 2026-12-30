@@ -282,6 +282,7 @@ html:has(dialog[open]){overflow:hidden;scrollbar-gutter:stable}
 // Kênh của dự án: at:{facebook, tiktok, youtube}, có kênh nào ghi kênh đó.
 // Mỗi dự án có nhiều mục: g:[[tên mục, 'v' video hoặc 'p' ảnh, [danh sách]]].
 const tt='https://www.tiktok.com/@alexhuynh.news/video/', yt='https://youtu.be/', fb='https://www.facebook.com/reel/', L=3/2, W=16/9, V=9/16;
+const bv='?v=2'; // đổi file trong bg/ thì tăng số này, không thì trình duyệt cũ vẫn hiện cảnh cũ
 const jobs=[
  {id:'stag',logo:'stag',c:'#2410ee',name:'STAG Việt Nam',kind:'Thực tập',when:'Video Editor Intern, 03/09/2026 đến 30/11/2026',at:{facebook:'https://www.facebook.com/stag.vn',tiktok:'https://www.tiktok.com/@alexhuynh.news',youtube:'https://www.youtube.com/@alexhuynh.official'},
   did:['Dựng TikTok “Đọc báo cùng Alex” và YouTube Alex Huỳnh Official','19 video TikTok và 10 video YouTube đã đăng trong kỳ thực tập','Đồ họa chuyển động, biểu đồ tài chính, phụ đề, âm thanh'],
@@ -323,14 +324,14 @@ const sets={video:jobs.flatMap(j=>j.g.filter(g=>g[1]=='v').flatMap(g=>g[2].map((
 jobs.forEach(j=>j.g.forEach((g,k)=>{if(g[1]=='p')sets[j.id+k]=g[2].map(([f,,t])=>({f,t,s:j.name,lg:j.logo}))}));
 let n=0;
 $('jobs').innerHTML=jobs.map(j=>`<section class="job" id="${j.id}" data-n="${j.name}" style="--t:${j.c};--c:color-mix(in srgb,${j.c} 55%,#123b5a)">
- <div class="ban"><div class="bgv">${j.id=='iris'?'<img loading="lazy" src="bg/iris.jpg" alt="">':`<video src="bg/${j.id}.mp4" poster="bg/${j.id}.jpg" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>`}</div>
+ <div class="ban"><div class="bgv">${j.id=='iris'?'<img loading="lazy" src="bg/iris.jpg" alt="">':`<video src="bg/${j.id}.mp4${bv}" poster="bg/${j.id}.jpg${bv}" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>`}</div>
  <div class="jh pad"><div class="who"><img src="logo/${j.logo}.jpg" alt="Logo ${j.name}" width="148" height="148"><b class="kind">${j.kind}</b></div><h2>${j.name}</h2><div class="rise"><p>${j.when}</p><div class="jls">${Object.entries(j.at||{}).map(([k,u])=>`<a class="jl" href="${u}" target="_blank" rel="noopener"><img src="logo/${k}-w.svg" alt="">${{facebook:'Trang Facebook',tiktok:'Kênh TikTok',youtube:'Kênh YouTube'}[k]}</a>`).join('')}</div></div><ul class="rise">${j.did.map(d=>`<li>${d}</li>`).join('')}</ul></div></div>
  ${j.g.map(([h,kind,list],k)=>`<div class="sub pad"><h3>${h}</h3><span>${list.length} ${kind=='v'?'video':'ảnh'}</span></div>`+(kind=='v'
  ?`<div class="rail">${list.map(([f,t,d,q],i)=>`<button class="card ${q=='h'?'w':''}" style="--r:${r(q)};--n:${i}" data-set="video" data-i="${n++}" data-f="${f}"><span class="pic"><img loading="lazy" src="poster/${f}.jpg" alt=""><span class="play">${d}</span></span>${t}</button>`).join('')}</div><div class="step pad" hidden><button aria-label="Lùi lại" data-d="-1">←</button><button aria-label="Xem tiếp" data-d="1">→</button></div>`
  :`<div class="mos pad ${list[0][1]>1&&list.length>2?(list.length%3?'k2':'k3'):''}">${list.map(([f,q,t],i)=>`<button style="--r:${q};--n:${i}" data-set="${j.id+k}" data-i="${i}"><img loading="lazy" src="img/${f}.jpg" alt="${t}"></button>`).join('')}</div>`)).join('')}</section>`).join('');
 const crop={stag:'6%','giang-duong-mini':'85%',iris:'62%'}; // phần ảnh giữ lại khi thẻ hẹp
 const the={'giang-duong-mini':'the-giang-duong','hoa-lan':'the-hoa-lan'}; // cảnh dọc riêng cho thẻ, không có thì dùng cảnh nền dự án
-$('doors').innerHTML=jobs.map(j=>`<a href="#${j.id}" data-v="${j.id=='iris'?'':the[j.id]||j.id}" style="--c:${j.c};--x:${crop[j.id]||'50%'}"><img class="sc" loading="lazy" src="bg/${the[j.id]||j.id}.jpg" alt=""><img class="lo" src="logo/${j.logo}.jpg" alt=""><b>${j.name}</b><span>${j.kind}</span></a>`).join('');
+$('doors').innerHTML=jobs.map(j=>`<a href="#${j.id}" data-v="${j.id=='iris'?'':the[j.id]||j.id}" style="--c:${j.c};--x:${crop[j.id]||'50%'}"><img class="sc" loading="lazy" src="bg/${the[j.id]||j.id}.jpg${bv}" alt=""><img class="lo" src="logo/${j.logo}.jpg" alt=""><b>${j.name}</b><span>${j.kind}</span></a>`).join('');
 $('dock').innerHTML=[['Dựng phim',0,3],['Hình ảnh, chuyển động',3,7],['Kịch bản, kế hoạch',7,9]].map(([h,a,b])=>`<div><h3>${h}</h3><ul>${soft.slice(a,b).map(([f,t,d])=>`<li><img src="logo/${ext(f)}" alt="">${t}<span>${d}</span></li>`).join('')}</ul></div>`).join('');
 $('tabs').innerHTML=desk.map(([,l,t],i)=>`<button data-tab="${i}" aria-pressed="${!i}"><img src="logo/${ext(l)}" alt="">${t}</button>`).join('');
 $('bts').innerHTML=bts.map(([f,t],i)=>`<figure class="rise"><button data-set="bts" data-i="${i}" aria-label="Phóng to: ${t}"><img loading="lazy" src="img/${f}.jpg" alt=""></button><figcaption>${t}</figcaption></figure>`).join('');
@@ -452,7 +453,7 @@ if(mouse&&!calm){
   c.onpointerleave=()=>{clearTimeout(t);p.style.setProperty('--rx','0deg');p.style.setProperty('--ry','0deg');const v=p.querySelector('video');if(v){v.pause();v.removeAttribute('src');v.load();v.remove()}};
  });
  document.querySelectorAll('.doors [data-v]:not([data-v=""])').forEach(a=>{
-  a.onpointerenter=()=>{const v=document.createElement('video');v.className='sc';v.muted=v.loop=v.playsInline=true;v.src=`bg/${a.dataset.v}.mp4`;v.style.opacity=0;v.onplaying=()=>v.style.opacity=1;a.querySelector('.sc').after(v);v.play().catch(()=>{})};
+  a.onpointerenter=()=>{const v=document.createElement('video');v.className='sc';v.muted=v.loop=v.playsInline=true;v.src=`bg/${a.dataset.v}.mp4${bv}`;v.style.opacity=0;v.onplaying=()=>v.style.opacity=1;a.querySelector('.sc').after(v);v.play().catch(()=>{})};
   a.onpointerleave=()=>a.querySelector('video')?.remove();
  });
  const ic=[...document.querySelectorAll('#dock img')];
