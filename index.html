@@ -125,7 +125,6 @@ h1{font-size:inherit;display:contents;font-weight:900}
 .grid{display:grid;grid-template-columns:2fr 1fr;grid-template-rows:repeat(2,minmax(0,1fr));gap:12px;margin-top:34px;aspect-ratio:2.4}
 .grid figure{position:relative;min-height:0}.grid figure:first-child{grid-row:span 2}
 .grid button{display:block;width:100%;height:100%;border-radius:12px;overflow:hidden}.grid img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}.grid button:hover img{transform:scale(1.05)}
-figcaption{position:absolute;inset:auto 0 0;padding:48px 18px 14px;border-radius:0 0 12px 12px;background:linear-gradient(#080d1800,#080d18d9);font-weight:600;font-size:16px;pointer-events:none}
 
 .more{padding-block:clamp(56px,8vw,120px);display:grid;grid-template-columns:3fr 2fr;gap:44px clamp(32px,6vw,100px)}
 .more h2{grid-column:1/-1}.more h3{font-size:20px;font-weight:700;padding-bottom:14px;border-bottom:1px solid #2a4258}
@@ -313,7 +312,7 @@ const jobs=[
  {id:'iris',logo:'iris',c:'#6a36ff',name:'IRIS AMC',kind:'On-set Helper',when:'Phim trường TVC, 2025',
   did:['Hỗ trợ hiện trường series TVC Techcombank “Mỗi Ngày Thêm Giá Trị”','Quản lý thiết bị, đạo cụ và call sheet'],
   g:[['Ảnh hậu trường','p',[['iris-1',L,'Trên phim trường IRIS AMC'],['iris-3',L,'Bối cảnh căng-tin'],['iris-2',L,'Khu máy quay và monitor'],['iris-4',L,'Cùng ê-kíp giữa hai cảnh quay']]]]}];
-const soft=[['capcut','CapCut','Video ngắn'],['davinci','DaVinci Resolve','Dựng, chỉnh màu'],['pr','Premiere Pro','Dựng phim'],['ae','After Effects','Chuyển động'],['ps','Photoshop','Thumbnail'],['lr','Lightroom','Chỉnh ảnh'],['blender','Blender','Tạo hình 3D'],['docs','Google Docs','Kịch bản'],['sheets','Google Sheets','Kế hoạch']];
+const soft=[['capcut','CapCut','Video ngắn'],['davinci','DaVinci Resolve','Dựng, chỉnh màu'],['pr','Premiere Pro','Dựng video'],['ae','After Effects','Chuyển động'],['ps','Photoshop','Thumbnail'],['lr','Lightroom','Chỉnh ảnh'],['blender','Blender','Tạo hình 3D'],['mayanh','Máy ảnh','Quay video'],['sheets','Google Sheets','Kế hoạch']];
 const desk=[['tl-1','davinci','Infographic số liệu'],['tl-3','davinci','Dựng video recap'],['ps-talkshow','ps','Thumbnail talkshow'],['sen-3d1','blender','Pop-up store Sen Say Xưa'],['sen-3d2','blender','Khung 3D của pop-up store']];
 const bts=[['bts-tvc','Trên set quay trong căn hộ'],['bts-dung-den','Dựng đèn trong studio'],['bts-gimbal','Trên set quay trong căn hộ']];
 
@@ -332,9 +331,9 @@ $('jobs').innerHTML=jobs.map(j=>`<section class="job" id="${j.id}" data-n="${j.n
 const crop={stag:'6%','giang-duong-mini':'85%',iris:'62%'}; // phần ảnh giữ lại khi thẻ hẹp
 const the={'giang-duong-mini':'the-giang-duong','hoa-lan':'the-hoa-lan'}; // cảnh dọc riêng cho thẻ, không có thì dùng cảnh nền dự án
 $('doors').innerHTML=jobs.map(j=>`<a href="#${j.id}" data-v="${j.id=='iris'?'':the[j.id]||j.id}" style="--c:${j.c};--x:${crop[j.id]||'50%'}"><img class="sc" loading="lazy" src="bg/${the[j.id]||j.id}.jpg${bv}" alt=""><img class="lo" src="logo/${j.logo}.jpg" alt=""><b>${j.name}</b><span>${j.kind}</span></a>`).join('');
-$('dock').innerHTML=[['Dựng phim',0,3],['Hình ảnh, chuyển động',3,7],['Kịch bản, kế hoạch',7,9]].map(([h,a,b])=>`<div><h3>${h}</h3><ul>${soft.slice(a,b).map(([f,t,d])=>`<li><img src="logo/${ext(f)}" alt="">${t}<span>${d}</span></li>`).join('')}</ul></div>`).join('');
+$('dock').innerHTML=[['Dựng video',0,3],['Hình ảnh, chuyển động',3,7],['Quay video, kế hoạch',7,9]].map(([h,a,b])=>`<div><h3>${h}</h3><ul>${soft.slice(a,b).map(([f,t,d])=>`<li><img src="logo/${ext(f)}" alt="">${t}<span>${d}</span></li>`).join('')}</ul></div>`).join('');
 $('tabs').innerHTML=desk.map(([,l,t],i)=>`<button data-tab="${i}" aria-pressed="${!i}"><img src="logo/${ext(l)}" alt="">${t}</button>`).join('');
-$('bts').innerHTML=bts.map(([f,t],i)=>`<figure class="rise"><button data-set="bts" data-i="${i}" aria-label="Phóng to: ${t}"><img loading="lazy" src="img/${f}.jpg" alt=""></button><figcaption>${t}</figcaption></figure>`).join('');
+$('bts').innerHTML=bts.map(([f,t],i)=>`<figure class="rise"><button data-set="bts" data-i="${i}" aria-label="Phóng to: ${t}"><img loading="lazy" src="img/${f}.jpg" alt=""></button></figure>`).join('');
 const pos=sets.video.map(v=>`<img src="poster/${v.f}.jpg" alt="">`), row=a=>{const s=[...pos.slice(a),...pos.slice(0,a)].join('');return `<div>${s}${s}</div>`};
 $('wall').innerHTML=[0,5,10,14].map(row).join('');
 
